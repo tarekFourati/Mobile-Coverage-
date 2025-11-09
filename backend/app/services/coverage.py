@@ -45,7 +45,6 @@ class CoverageService:
             self.towers[tech] = towers
             logger.info(f"  {tech}: {len(towers):,} towers")
 
-
     async def check_coverage(self, address: str) -> dict:
         """
         Check coverage at a location for all operators and technologies.

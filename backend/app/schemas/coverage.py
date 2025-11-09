@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field
 
+
 class CoverageRequest(BaseModel):
     address: str
 
@@ -13,7 +14,7 @@ class OperatorCoverage(BaseModel):
 
 class CoverageResponse(BaseModel):
     """Coverage response for all operators"""
-    Orange: OperatorCoverage = Field(default_factory=OperatorCoverage)
-    SFR: OperatorCoverage = Field(default_factory=OperatorCoverage)
-    Bouygues: OperatorCoverage = Field(default_factory=OperatorCoverage)
-    Free: OperatorCoverage = Field(default_factory=OperatorCoverage)
+    Orange: OperatorCoverage
+    SFR: OperatorCoverage
+    Bouygues: OperatorCoverage
+    Free: OperatorCoverage
