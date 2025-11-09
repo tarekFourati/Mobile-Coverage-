@@ -7,6 +7,8 @@ import pyproj
 from fastapi import HTTPException
 from sklearn.neighbors import KDTree
 
+from core.logger import logger
+
 
 class CoverageService:
     resource_file = "resources/2018_01_Sites_mobiles_2G_3G_4G_France_metropolitaine_L93_ver2.csv"
@@ -31,8 +33,9 @@ class CoverageService:
         """Load tower data and build KD-trees"""
 
         csv_path = str(Path(__file__).parent.parent / self.resource_file)
-        print(f"Loading towers from {csv_path}...")
+        logger.info(f"Loading towers from {csv_path}")
         df = pd.read_csv(csv_path)
+
         # build a KD-tree per technology
         for tech in ["2G", "3G", "4G"]:
             towers = df[df[tech] == 1].copy().reset_index(drop=True)
@@ -40,10 +43,8 @@ class CoverageService:
             kdtree = KDTree(coords)
             self.kdtrees[tech] = kdtree
             self.towers[tech] = towers
+            logger.info(f"  {tech}: {len(towers):,} towers")
 
-            print(f"  {tech}: {len(towers):,} towers")
-
-        print("✓ KD-trees ready")
 
     async def check_coverage(self, address: str) -> dict:
         """
@@ -66,9 +67,11 @@ class CoverageService:
             indices = indices[0]
 
             nearby_towers = towers.iloc[indices].copy()
+            operator_counts = nearby_towers['Operateur'].value_counts()
+            counts_str = ", ".join(f"{op}: {count}" for op, count in operator_counts.items())
+            logger.info(f"{tech} - Total nearby towers: {len(nearby_towers)} ({counts_str})")
 
             for operator in nearby_towers['Operateur'].unique():
-                print(f"found {len(nearby_towers[nearby_towers['Operateur'] == operator])} nearby towers for {operator}  on {tech}")
                 coverage[operator][tech] = True
         return coverage
 
@@ -105,6 +108,8 @@ class CoverageService:
         lon, lat = feature["geometry"]["coordinates"]
 
         lambert93_x, lambert93_y = self.gps_to_lamber93(lon, lat)
+
+        logger.info(f"Address: {address} -> Lambert93: ({lambert93_x}, {lambert93_y})")
 
         return lambert93_x, lambert93_y
 

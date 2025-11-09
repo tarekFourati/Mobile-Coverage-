@@ -9,9 +9,7 @@ router = APIRouter(prefix="/api", tags=["geocoding"])
 @router.post("/coverage", response_model=CoverageResponse)
 async def get_coverage(request: CoverageRequest):
     """
-    Convert a list of addresses to Lambert93 coordinates.
-
-    Individual addresses that fail will have success=False with an error message.
+    Check mobile coverage for a given address.
     """
 
     result = await coverage_service.check_coverage(address=request.address)
