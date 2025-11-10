@@ -1,0 +1,30 @@
+<div class="search-section">
+  <div class="search-input-wrapper">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Enter an address"
+      [formControl]="searchControl"
+      (blur)="hideSuggestions()"
+      (keydown.enter)="handleSearch()"
+    />
+
+    @if (showSuggestions() && suggestions().length > 0) {
+      <div class="suggestions-dropdown">
+        @for (suggestion of suggestions(); track suggestion.properties.label) {
+          <div
+            class="suggestion-item"
+            (click)="selectSuggestion(suggestion)"
+          >
+            <div class="suggestion-label">{{ suggestion.properties.label }}</div>
+            <div class="suggestion-details">
+              {{ suggestion.properties.postcode }} {{ suggestion.properties.city }}
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <button class="search-button" (click)="handleSearch()">Search</button>
+</div>

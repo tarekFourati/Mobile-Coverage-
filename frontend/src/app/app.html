@@ -1,0 +1,12 @@
+<div class="container">
+  <h1>Mobile Coverage Checker</h1>
+
+  <app-search-bar (onSearch)="handleSearch($event)"></app-search-bar>
+
+  <div class="results-section">
+    @if (searchedAddress()) {
+      <p>Searching coverage for: <strong>{{ searchedAddress() }}</strong></p>
+      <!-- Coverage results will be displayed here -->
+    }
+  </div>
+</div>

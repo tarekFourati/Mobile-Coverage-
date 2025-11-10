@@ -8,14 +8,13 @@ from app.services.coverage import coverage_service
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    """Load tower data and build KD-trees on startup"""
     coverage_service.load_towers()
     yield
 
 
 app = FastAPI(
     title="Mobile Coverage API",
-    description="API for geocoding addresses and checking mobile coverage",
+    description="API for checking mobile coverage on french territory",
     version="0.1.0",
     lifespan=lifespan
 )
