@@ -12,10 +12,6 @@ export interface CoverageResult {
   [operator: string]: TechnologyCoverage;
 }
 
-export interface CoverageRequest {
-  address: string;
-}
-
 @Injectable({
   providedIn: 'root',
 })
@@ -24,9 +20,7 @@ export class CoverageService {
   private readonly API_URL = 'http://localhost:8000/api/coverage';
 
   getCoverage(address: string): Observable<CoverageResult> {
-    const payload: CoverageRequest = { address };
-
-    return this.http.post<CoverageResult>(this.API_URL, payload).pipe(
+    return this.http.post<CoverageResult>(this.API_URL, { address }).pipe(
       catchError(this.handleError)
     );
   }

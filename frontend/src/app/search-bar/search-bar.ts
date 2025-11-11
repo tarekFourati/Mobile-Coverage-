@@ -17,7 +17,6 @@ export class SearchBar {
   searchControl = new FormControl('');
   suggestions = signal<AddressSuggestion[]>([]);
   showSuggestions = signal(false);
-  selectedAddress = signal<string>('');
 
   onSearch = output<string>();
 
@@ -42,8 +41,8 @@ export class SearchBar {
   selectSuggestion(suggestion: AddressSuggestion) {
     const address = suggestion.properties.label;
     this.searchControl.setValue(address, { emitEvent: false });
-    this.selectedAddress.set(address);
     this.showSuggestions.set(false);
+    this.onSearch.emit(address);
   }
 
   handleSearch() {

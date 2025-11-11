@@ -14,7 +14,7 @@ class OperatorCoverage(BaseModel):
 
 class CoverageResponse(BaseModel):
     """Coverage response for all operators"""
-    Orange: OperatorCoverage
-    SFR: OperatorCoverage
-    Bouygues: OperatorCoverage
-    Free: OperatorCoverage
+    Orange: OperatorCoverage = OperatorCoverage()
+    SFR: OperatorCoverage = OperatorCoverage()
+    Bouygues: OperatorCoverage = OperatorCoverage()
+    Free: OperatorCoverage = OperatorCoverage()
