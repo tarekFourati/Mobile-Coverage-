@@ -20,7 +20,7 @@ async def get_coverage_single_address(address: str):
 @router.post("/coverage", response_model=CoverageResponse)
 async def get_coverage_multiple_addresses(request: CoverageRequest):
     """
-    Check mobile coverage for multiple addresses.
+    Check mobile coverage concurrently for multiple addresses.
     """
     tasks = [coverage_service.check_coverage(address) for address in request.addresses]
     results = await asyncio.gather(*tasks)
