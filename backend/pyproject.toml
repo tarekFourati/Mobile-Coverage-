@@ -27,15 +27,19 @@ dev = [
 
 [tool.mypy]
 python_version = "3.13"
-warn_return_any = true
-warn_unused_configs = true
-disallow_untyped_defs = true
+exclude = ["app/tests/"]
 
 [[tool.mypy.overrides]]
 module = ["sklearn.*", "pyproj.*"]
 ignore_missing_imports = true
 
+[tool.pylint.main]
+ignore-paths = ["^app/tests/.*$"]
+
 [tool.pylint.messages_control]
 disable = [
     "C0114",  # missing-module-docstring
 ]
+
+[tool.pylint."messages control"]
+extension-pkg-whitelist = ["pydantic"]

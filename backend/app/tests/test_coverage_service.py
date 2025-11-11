@@ -64,6 +64,7 @@ class TestCoverageServiceInitialization:
 
     @patch('pandas.read_csv')
     def test_load_towers_success(self, mock_read_csv, sample_towers_df):
+        """Test successful tower data loading and KDTree construction."""
         mock_read_csv.return_value = sample_towers_df
 
         service = CoverageService()
@@ -88,7 +89,9 @@ class TestAddressTransformation:
 
     @pytest.mark.asyncio
     @patch('httpx.AsyncClient')
-    async def test_get_lambert_coordinates_success(self, mock_client_class, mock_geocoding_success):
+    async def test_get_lambert_coordinates_success(
+        self, mock_client_class, mock_geocoding_success
+    ):
         mock_response = MagicMock()
         mock_response.json.return_value = mock_geocoding_success
 
@@ -109,7 +112,9 @@ class TestAddressTransformation:
 
     @pytest.mark.asyncio
     @patch('httpx.AsyncClient')
-    async def test_get_lambert_coordinates_low_score(self, mock_client_class, mock_geocoding_low_score):
+    async def test_get_lambert_coordinates_low_score(
+        self, mock_client_class, mock_geocoding_low_score
+    ):
         """Test that low confidence scores raise HTTPException with 422."""
         mock_response = MagicMock()
         mock_response.json.return_value = mock_geocoding_low_score
@@ -129,7 +134,10 @@ class TestAddressTransformation:
 
     @pytest.mark.asyncio
     @patch('httpx.AsyncClient')
-    async def test_get_lambert_coordinates_empty_response(self, mock_client_class, mock_geocoding_empty):
+    async def test_get_lambert_coordinates_empty_response(
+        self, mock_client_class, mock_geocoding_empty
+    ):
+        """Test handling of empty geocoding response."""
         mock_response = MagicMock()
         mock_response.json.return_value = mock_geocoding_empty
 
@@ -148,6 +156,7 @@ class TestAddressTransformation:
     @pytest.mark.asyncio
     @patch('httpx.AsyncClient')
     async def test_get_lambert_coordinates_api_failure(self, mock_client_class):
+        """Test handling of API network failure."""
         mock_client = AsyncMock()
         mock_client.__aenter__.return_value = mock_client
         mock_client.get.side_effect = Exception("Network error")

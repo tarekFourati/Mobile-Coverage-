@@ -8,6 +8,7 @@ from app.main import app
 
 @pytest.fixture
 def client():
+    """FastAPI test client with mocked tower loading to disable loading the data ."""
     with patch("app.main.coverage_service.load_towers") as mock_load:
         mock_load.return_value = None
         yield TestClient(app)
