@@ -1,5 +1,6 @@
 from collections import defaultdict
 from pathlib import Path
+from typing import Any
 
 import httpx
 import pandas as pd
@@ -20,19 +21,17 @@ class CoverageService:
     SCORE_THRESHOLD = 0.9
     API_URL = "https://api-adresse.data.gouv.fr/search/"
 
-    def __init__(self):
-
-        self.kdtrees = {}
-        self.towers = {}
+    def __init__(self) -> None:
+        self.kdtrees: dict[str, Any] = {}
+        self.towers: dict[str, Any] = {}
         self.lambert = pyproj.Proj(
             '+proj=lcc +lat_1=49 +lat_2=44 +lat_0=46.5 +lon_0=3 +x_0=700000'
             ' +y_0=6600000 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs')
         self.wgs84 = pyproj.Proj('+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs')
         self.transformer = pyproj.Transformer.from_proj(self.wgs84, self.lambert, always_xy=True)
 
-    def load_towers(self, ):
+    def load_towers(self) -> None:
         """Load tower data and build KD-trees"""
-
         csv_path = str(Path(__file__).parent.parent / self.resource_file)
         logger.info(f"Loading towers from {csv_path}")
         df = pd.read_csv(csv_path)
@@ -46,18 +45,12 @@ class CoverageService:
             self.towers[tech] = towers
             logger.info(f"  {tech}: {len(towers):,} towers")
 
-    async def check_coverage(self, address: str) -> dict:
+    async def check_coverage(self, address: str) -> Any:
         """
-        Check coverage at a location for all operators and technologies.
-
-        Args:
-            x, y: Lambert93 coordinates
-
-        Returns:
-            CoverageResponse with boolean coverage per operator per technology
+        Check coverage at a location
         """
         x, y = await  self.get_lambert_coordinates(address)
-        coverage = defaultdict(dict)
+        coverage: dict[str, dict[str, bool]] = defaultdict(dict)
 
         for tech in ["2G", "3G", "4G"]:
             kdtree = self.kdtrees[tech]
@@ -75,16 +68,9 @@ class CoverageService:
                 coverage[operator][tech] = True
         return coverage
 
-    async def get_lambert_coordinates(self, address: str) -> tuple:
+    async def get_lambert_coordinates(self, address: str) -> tuple[float, float]:
         """
         Convert an address to Lambert93 coordinates.
-
-        Args:
-            address: The address to convert
-
-        Returns:
-            lambert93_x, lambert93_y: The coordinates
-
         """
         async with httpx.AsyncClient() as client:
             try:

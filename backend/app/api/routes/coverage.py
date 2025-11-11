@@ -1,4 +1,5 @@
 import asyncio
+from typing import Any
 
 from fastapi import APIRouter
 
@@ -9,7 +10,7 @@ router = APIRouter(prefix="/api", tags=["Mobile Coverage"])
 
 
 @router.get("/coverage", response_model=AddressCoverage)
-async def get_coverage_single_address(address: str):
+async def get_coverage_single_address(address: str) -> Any:
     """
     Check mobile coverage for a single address.
     """
@@ -18,7 +19,7 @@ async def get_coverage_single_address(address: str):
 
 
 @router.post("/coverage", response_model=CoverageResponse)
-async def get_coverage_multiple_addresses(request: CoverageRequest):
+async def get_coverage_multiple_addresses(request: CoverageRequest) -> Any:
     """
     Check mobile coverage concurrently for multiple addresses.
     """
