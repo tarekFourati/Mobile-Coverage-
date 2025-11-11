@@ -2,12 +2,11 @@ import { Component, inject, signal, output } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { of } from 'rxjs';
 import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
-import { CommonModule } from '@angular/common';
 import { AddressAutocomplete, AddressSuggestion } from '../services/address-autocomplete';
 
 @Component({
   selector: 'app-search-bar',
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './search-bar.html',
   styleUrl: './search-bar.css',
 })
@@ -21,14 +20,14 @@ export class SearchBar {
   onSearch = output<string>();
 
   constructor() {
-    // Set up autocomplete with debouncing
+
     this.searchControl.valueChanges.pipe(
       debounceTime(200),
       distinctUntilChanged(),
       switchMap(query => {
         const trimmedQuery = (query || '').trim();
         if (trimmedQuery.length > 3) {
-          return this.addressService.searchAddresses(trimmedQuery, 5);
+          return this.addressService.searchAddresses(trimmedQuery);
         }
         return of([]);
       })

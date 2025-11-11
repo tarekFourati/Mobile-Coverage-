@@ -7,16 +7,12 @@
       [formControl]="searchControl"
       (blur)="hideSuggestions()"
       (keydown.enter)="handleSearch()"
-      aria-label="Search for address"
-      aria-autocomplete="list"
-      [attr.aria-expanded]="showSuggestions()"
     />
 
     @if (searchControl.value && searchControl.value.length > 0) {
       <button
         class="clear-button"
         (click)="clearSearch()"
-        aria-label="Clear search"
         type="button"
       >
         <svg viewBox="0 0 20 20" fill="currentColor">
@@ -48,7 +44,6 @@
   <button
     class="search-button"
     (click)="handleSearch()"
-    aria-label="Search for coverage"
     type="button"
   >
     <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
