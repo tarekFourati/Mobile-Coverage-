@@ -1,0 +1,32 @@
+<div class="coverage-container">
+  <h2>Coverage results for: <span class="address">{{ address() }}</span></h2>
+
+  <div class="coverage-table">
+    <table>
+      <thead>
+        <tr>
+          <th class="operator-col">Operator</th>
+          <th class="tech-col">2G</th>
+          <th class="tech-col">3G</th>
+          <th class="tech-col">4G</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (operator of getOperators(); track operator) {
+          <tr>
+            <td class="operator-name">{{ operator }}</td>
+            @for (tech of getTechnologies(); track tech) {
+              <td class="coverage-cell">
+                @if (getCoverageStatus(operator, tech)) {
+                  <span class="badge badge-success">OK</span>
+                } @else {
+                  <span class="badge badge-error">KO</span>
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

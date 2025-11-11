@@ -1,12 +1,31 @@
 <div class="container">
   <h1>Mobile Coverage Checker</h1>
+  <p class="subtitle">Check mobile network coverage (2G/3G/4G) for any address in France</p>
 
   <app-search-bar (onSearch)="handleSearch($event)"></app-search-bar>
 
   <div class="results-section">
-    @if (searchedAddress()) {
-      <p>Searching coverage for: <strong>{{ searchedAddress() }}</strong></p>
-      <!-- Coverage results will be displayed here -->
+    @if (isLoading()) {
+      <div class="loading-container">
+        <div class="spinner"></div>
+        <p>Checking coverage for <strong>{{ searchedAddress() }}</strong>...</p>
+      </div>
+    }
+
+    @if (errorMessage() && !isLoading()) {
+      <div class="error-message">
+        <svg class="error-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <div>
+          <strong>Error</strong>
+          <p>{{ errorMessage() }}</p>
+        </div>
+      </div>
+    }
+
+    @if (coverageData() && !isLoading()) {
+      <app-coverage-results [coverageData]="coverageData()!" [address]="searchedAddress()" />
     }
   </div>
 </div>

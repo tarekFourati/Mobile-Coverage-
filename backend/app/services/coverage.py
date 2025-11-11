@@ -7,7 +7,7 @@ import pyproj
 from fastapi import HTTPException
 from sklearn.neighbors import KDTree
 
-from core.logger import logger
+from app.core.logger import logger
 
 
 class CoverageService:
