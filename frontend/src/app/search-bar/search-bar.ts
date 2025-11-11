@@ -57,4 +57,10 @@ export class SearchBar {
     // Delay to allow click on suggestion
     setTimeout(() => this.showSuggestions.set(false), 200);
   }
+
+  clearSearch() {
+    this.searchControl.setValue('');
+    this.suggestions.set([]);
+    this.showSuggestions.set(false);
+  }
 }

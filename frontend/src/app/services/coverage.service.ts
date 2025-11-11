@@ -17,7 +17,7 @@ export interface CoverageResult {
 })
 export class CoverageService {
   private http = inject(HttpClient);
-  private readonly API_URL = 'http://localhost:8000/api/coverage';
+  private readonly API_URL = 'http://localhost:8000/api/coverage_single_address';
 
   getCoverage(address: string): Observable<CoverageResult> {
     return this.http.post<CoverageResult>(this.API_URL, { address }).pipe(
@@ -28,7 +28,9 @@ export class CoverageService {
   private handleError(error: HttpErrorResponse): Observable<never> {
     let errorMessage: string;
 
-    if (error.error instanceof ErrorEvent) {
+    if (error.status === 0) {
+      errorMessage = 'Backend service is unavailable.';
+    } else if (error.error instanceof ErrorEvent) {
       errorMessage = error.error.message;
     } else {
       errorMessage = error.error?.detail || error.message || 'A server error occurred';

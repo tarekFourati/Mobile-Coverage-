@@ -7,14 +7,33 @@
       [formControl]="searchControl"
       (blur)="hideSuggestions()"
       (keydown.enter)="handleSearch()"
+      aria-label="Search for address"
+      aria-autocomplete="list"
+      [attr.aria-expanded]="showSuggestions()"
     />
 
+    @if (searchControl.value && searchControl.value.length > 0) {
+      <button
+        class="clear-button"
+        (click)="clearSearch()"
+        aria-label="Clear search"
+        type="button"
+      >
+        <svg viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+        </svg>
+      </button>
+    }
+
     @if (showSuggestions() && suggestions().length > 0) {
-      <div class="suggestions-dropdown">
+      <div class="suggestions-dropdown" role="listbox">
         @for (suggestion of suggestions(); track suggestion.properties.label) {
           <div
             class="suggestion-item"
             (click)="selectSuggestion(suggestion)"
+            role="option"
+            tabindex="0"
+            (keydown.enter)="selectSuggestion(suggestion)"
           >
             <div class="suggestion-label">{{ suggestion.properties.label }}</div>
             <div class="suggestion-details">
@@ -26,5 +45,15 @@
     }
   </div>
 
-  <button class="search-button" (click)="handleSearch()">Search</button>
+  <button
+    class="search-button"
+    (click)="handleSearch()"
+    aria-label="Search for coverage"
+    type="button"
+  >
+    <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+    </svg>
+    Search
+  </button>
 </div>
