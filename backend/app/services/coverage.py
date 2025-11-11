@@ -12,6 +12,7 @@ from app.core.logger import logger
 
 
 class CoverageService:
+    """Service for checking mobile coverage using French tower location data."""
     resource_file = "resources/2018_01_Sites_mobiles_2G_3G_4G_France_metropolitaine_L93_ver2.csv"
     COVERAGE_RADIUS = {
         "2G": 30000,
@@ -33,7 +34,7 @@ class CoverageService:
     def load_towers(self) -> None:
         """Load tower data and build KD-trees"""
         csv_path = str(Path(__file__).parent.parent / self.resource_file)
-        logger.info(f"Loading towers from {csv_path}")
+        logger.info("Loading towers from %s", csv_path)
         df = pd.read_csv(csv_path)
 
         # build a KD-tree per technology
@@ -43,7 +44,7 @@ class CoverageService:
             kdtree = KDTree(coords)
             self.kdtrees[tech] = kdtree
             self.towers[tech] = towers
-            logger.info(f"  {tech}: {len(towers):,} towers")
+            logger.info("  %s: %s towers", tech, f"{len(towers):,}")
 
     async def check_coverage(self, address: str) -> Any:
         """
@@ -62,7 +63,7 @@ class CoverageService:
             nearby_towers = towers.iloc[indices].copy()
             operator_counts = nearby_towers['Operateur'].value_counts()
             counts_str = ", ".join(f"{op}: {count}" for op, count in operator_counts.items())
-            logger.info(f"Total nearby {tech} towers: {len(nearby_towers)} ({counts_str})")
+            logger.info("Total nearby %s towers: %d (%s)", tech, len(nearby_towers), counts_str)
 
             for operator in nearby_towers['Operateur'].unique():
                 coverage[operator][tech] = True
@@ -81,21 +82,32 @@ class CoverageService:
                 )
                 response.raise_for_status()
                 data = response.json()
-            except Exception:
-                raise HTTPException(status_code=404, detail=f"Address '{address}' not found")
+            except Exception as exc:
+                raise HTTPException(
+                    status_code=404, detail=f"Address '{address}' not found"
+                ) from exc
 
         if not data.get("features"):
             raise HTTPException(status_code=404, detail=f"Address '{address}' not found")
 
         feature = data["features"][0]
-        if (score := feature['properties']['score']) < self.SCORE_THRESHOLD:
-            raise HTTPException(status_code=422, detail=f"Address : '{address}' too ambiguous "
-                                                        f"(confidence: {score:.2f}) should be greater than {self.SCORE_THRESHOLD}")
+        score = feature['properties']['score']
+        if score < self.SCORE_THRESHOLD:
+            detail = (
+                f"Address : '{address}' too ambiguous "
+                f"(confidence: {score:.2f}) should be greater than {self.SCORE_THRESHOLD}"
+            )
+            raise HTTPException(status_code=422, detail=detail)
 
         lon, lat = feature["geometry"]["coordinates"]
         lambert93_x, lambert93_y = self.transformer.transform(lon, lat)
         logger.info(
-            f"Address: {address} -> {feature['properties']['label']}  - > Lambert93: ({lambert93_x:.2f}, {lambert93_y:.2f})")
+            "Address: %s -> %s -> Lambert93: (%.2f, %.2f)",
+            address,
+            feature['properties']['label'],
+            lambert93_x,
+            lambert93_y
+        )
         return lambert93_x, lambert93_y
 
 

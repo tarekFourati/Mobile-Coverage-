@@ -22,6 +22,7 @@ dev = [
     "pytest-mock>=3.14.0",
     "mypy>=1.13.0",
     "pandas-stubs>=2.2.0",
+    "pylint>=3.3.0",
 ]
 
 [tool.mypy]
@@ -33,3 +34,8 @@ disallow_untyped_defs = true
 [[tool.mypy.overrides]]
 module = ["sklearn.*", "pyproj.*"]
 ignore_missing_imports = true
+
+[tool.pylint.messages_control]
+disable = [
+    "C0114",  # missing-module-docstring
+]

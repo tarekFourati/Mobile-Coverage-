@@ -4,6 +4,7 @@ from pydantic import BaseModel, Field
 
 
 class CoverageRequest(BaseModel):
+    """Request model for multiple address coverage check."""
     addresses: List[str]
 
 

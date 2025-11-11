@@ -10,6 +10,7 @@ from app.services.coverage import coverage_service
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
+    """loads tower data on startup."""
     coverage_service.load_towers()
     yield
 
