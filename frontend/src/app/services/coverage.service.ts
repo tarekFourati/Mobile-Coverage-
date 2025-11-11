@@ -17,10 +17,12 @@ export interface CoverageResult {
 })
 export class CoverageService {
   private http = inject(HttpClient);
-  private readonly API_URL = 'http://localhost:8000/api/coverage_single_address';
+  private readonly API_URL = 'http://localhost:8000/api/coverage';
 
   getCoverage(address: string): Observable<CoverageResult> {
-    return this.http.post<CoverageResult>(this.API_URL, { address }).pipe(
+    return this.http.get<CoverageResult>(this.API_URL, {
+      params: { address }
+    }).pipe(
       catchError(this.handleError)
     );
   }

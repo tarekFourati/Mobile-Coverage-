@@ -1,8 +1,10 @@
+from typing import List
+
 from pydantic import BaseModel, Field
 
 
 class CoverageRequest(BaseModel):
-    address: str
+    addresses: List[str]
 
 
 class OperatorCoverage(BaseModel):
@@ -12,9 +14,14 @@ class OperatorCoverage(BaseModel):
     tech_4g: bool = Field(default=False, alias="4G")
 
 
-class CoverageResponse(BaseModel):
-    """Coverage response for all operators"""
+class AddressCoverage(BaseModel):
+    """Coverage response for all operators at a single address"""
     Orange: OperatorCoverage = OperatorCoverage()
     SFR: OperatorCoverage = OperatorCoverage()
     Bouygues: OperatorCoverage = OperatorCoverage()
     Free: OperatorCoverage = OperatorCoverage()
+
+
+class CoverageResponse(BaseModel):
+    """Coverage response for multiple addresses"""
+    results: dict[str, AddressCoverage]

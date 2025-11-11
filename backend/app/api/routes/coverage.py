@@ -1,16 +1,27 @@
+import asyncio
+
 from fastapi import APIRouter
 
-from app.schemas.coverage import CoverageResponse, CoverageRequest
+from app.schemas.coverage import CoverageResponse, CoverageRequest, AddressCoverage
 from app.services.coverage import coverage_service
 
-router = APIRouter(prefix="/api", tags=["geocoding"])
+router = APIRouter(prefix="/api", tags=["Mobile Coverage"])
+
+
+@router.get("/coverage", response_model=AddressCoverage)
+async def get_coverage_single_address(address: str):
+    """
+    Check mobile coverage for a single address.
+    """
+    result = await coverage_service.check_coverage(address=address)
+    return result
 
 
 @router.post("/coverage", response_model=CoverageResponse)
-async def get_coverage(request: CoverageRequest):
+async def get_coverage_multiple_addresses(request: CoverageRequest):
     """
-    Check mobile coverage for a given address.
+    Check mobile coverage for multiple addresses.
     """
-
-    result = await coverage_service.check_coverage(address=request.address)
-    return result
+    tasks = [coverage_service.check_coverage(address) for address in request.addresses]
+    results = await asyncio.gather(*tasks)
+    return {"results": dict(zip(request.addresses, results))}
