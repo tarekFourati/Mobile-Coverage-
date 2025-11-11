@@ -107,6 +107,15 @@ uv run mypy app/
 #### Linting with Pylint
 
 ```bash
-
 uv run pylint app/
+```
+
+### Frontend Code Quality
+
+#### Linting with ESLint
+
+```bash
+cd frontend
+
+npm run lint
 ```

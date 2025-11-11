@@ -17,7 +17,7 @@ export class SearchBar {
   suggestions = signal<AddressSuggestion[]>([]);
   showSuggestions = signal(false);
 
-  onSearch = output<string>();
+  addressSearch = output<string>();
 
   constructor() {
 
@@ -41,13 +41,13 @@ export class SearchBar {
     const address = suggestion.properties.label;
     this.searchControl.setValue(address, { emitEvent: false });
     this.showSuggestions.set(false);
-    this.onSearch.emit(address);
+    this.addressSearch.emit(address);
   }
 
   handleSearch() {
     const address = this.searchControl.value;
     if (address && address.trim()) {
-      this.onSearch.emit(address.trim());
+      this.addressSearch.emit(address.trim());
       this.showSuggestions.set(false);
     }
   }

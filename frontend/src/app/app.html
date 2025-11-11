@@ -2,7 +2,7 @@
   <h1>Mobile Coverage Checker</h1>
   <p class="subtitle">Check mobile network coverage for any address in France</p>
 
-  <app-search-bar (onSearch)="handleSearch($event)"></app-search-bar>
+  <app-search-bar (addressSearch)="handleSearch($event)"></app-search-bar>
 
   <div class="results-section">
     @if (isLoading()) {
